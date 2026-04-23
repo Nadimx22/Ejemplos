@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestras Webs</title>
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f4fd 0%, #b8d8f0 30%, #87CEEB 60%, #4a90c4 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1a3a5c;
+            margin-bottom: 10px;
+            animation: fadeDown 0.8s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #3a6a94;
+            margin-bottom: 50px;
+            animation: fadeDown 0.8s ease-out 0.2s both;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .btn-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-decoration: none;
+            color: #1a3a5c;
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeUp 0.6s ease-out both;
+        }
+
+        .btn-card:nth-child(1) { animation-delay: 0.3s; }
+        .btn-card:nth-child(2) { animation-delay: 0.4s; }
+        .btn-card:nth-child(3) { animation-delay: 0.5s; }
+        .btn-card:nth-child(4) { animation-delay: 0.6s; }
+        .btn-card:nth-child(5) { animation-delay: 0.7s; }
+        .btn-card:nth-child(6) { animation-delay: 0.8s; }
+
+        .btn-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(26, 58, 92, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #4a90c4;
+        }
+
+        .btn-card:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-emoji {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .btn-full {
+            grid-column: 1 / -1;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: rgba(26, 58, 92, 0.5);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+            animation: fadeUp 0.8s ease-out 0.9s both;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 500px) {
+            .title { font-size: 2rem; }
+            .buttons-grid { grid-template-columns: 1fr; gap: 14px; }
+            .btn-card { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1 class="title">Nuestras Webs</h1>
+        <p class="subtitle">Explorá algunos de nuestros ejemplos</p>
+
+        <!--
+            =============================================
+            BOTONES - Para agregar uno nuevo, copiá un 
+            bloque <a class="btn-card"> y cambiá el texto,
+            emoji y href.
+            =============================================
+        -->
+        <div class="buttons-grid">
+
+            <!-- Botón 1: Inmobiliaria -->
+            <a href="inmoviliaria/inmoviliaria.html" class="btn-card" target="_blank">
+                <span class="btn-emoji">🏠</span>
+                Inmobiliaria
+            </a>
+
+            <!-- Botón 2: Bufete de Abogados -->
+            <a href="bufete.html" class="btn-card" target="_blank">
+                <span class="btn-emoji">⚖️</span>
+                Bufete de Abogados
+            </a>
+
+            <!-- Botón 3: Cafetería -->
+            <a href="Cafe.html" class="btn-card" target="_blank">
+                <span class="btn-emoji">☕</span>
+                Cafetería
+            </a>
+
+            <!-- Botón 4: Restaurante -->
+            <a href="Carnes.html" class="btn-card" target="_blank">
+                <span class="btn-emoji">🍽️</span>
+                Restaurante
+            </a>
+
+            <!-- Botón 5: Fotógrafo -->
+            <a href="fotos.html" class="btn-card" target="_blank">
+                <span class="btn-emoji">📸</span>
+                Fotógrafo
+            </a>
+
+            <!-- Botón 6: Clínica Dental -->
+            <a href="dentista.html" class="btn-card" target="_blank">
+                <span class="btn-emoji">🦷</span>
+                Clínica Dental
+            </a>
+
+        </div>
+
+        <p class="footer-note">
+            Estos botones redirigen a algunos ejemplos de lo que nuestra agencia es capaz. 
+            Estas webs son solo demostrativas, ninguna pertenece a una empresa real.
+        </p>
+
+    </div>
+
+</body>
+</html>
+

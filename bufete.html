@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bufete Montero & Asociados — Defensa Legal con Experiencia</title>
+
+    <!-- Tipografías profesionales via Fontsource CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.18/index.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.min.css">
+
+    <style>
+        /* =====================================================
+           VARIABLES Y RESET GLOBAL
+           ===================================================== */
+        :root {
+            --negro: #0a0a0a;
+            --negro-suave: #1a1a1a;
+            --rojo-oscuro: #8b0000;
+            --rojo-medio: #a30000;
+            --blanco: #ffffff;
+            --gris-claro: #e0e0e0;
+            --gris-medio: #9e9e9e;
+            --gris-oscuro: #4a4a4a;
+            --gris-fondo: #f5f5f5;
+            --transicion: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--negro);
+            background-color: var(--blanco);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul { list-style: none; }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* =====================================================
+           UTILIDADES DE ANIMACIÓN (REVEAL AL SCROLL)
+           ===================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* =====================================================
+           NAVBAR
+           ===================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            background: transparent;
+            transition: var(--transicion);
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.97);
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .navbar-logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--rojo-oscuro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%);
+        }
+        .navbar-logo .logo-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--blanco);
+        }
+        .navbar-logo .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--blanco);
+            letter-spacing: 0.5px;
+        }
+        .navbar-logo .logo-text span {
+            color: var(--rojo-medio);
+        }
+
+        /* Links de navegación */
+        .navbar-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .navbar-links a {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: var(--transicion);
+        }
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rojo-medio);
+            transition: width 0.3s ease;
+        }
+        .navbar-links a:hover {
+            color: var(--blanco);
+        }
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Botón hamburguesa */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--blanco);
+            transition: var(--transicion);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile menu overlay */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.98);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+        .mobile-menu a {
+            color: var(--blanco);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            transition: var(--transicion);
+        }
+        .mobile-menu a:hover {
+            color: var(--rojo-medio);
+        }
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--negro);
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 10, 10, 0.95) 0%,
+                rgba(10, 10, 10, 0.7) 50%,
+                rgba(10, 10, 10, 0.9) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+        .hero-line {
+            display: inline-block;
+            width: 60px;
+            height: 2px;
+            background: var(--rojo-oscuro);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeSlideUp 1s 0.3s forwards;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--blanco);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeSlideUp 1s 0.5s forwards;
+        }
+        .hero h1 span {
+            color: var(--rojo-medio);
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeSlideUp 1s 0.7s forwards;
+        }
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--rojo-oscuro);
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transicion);
+            opacity: 0;
+            animation: fadeSlideUp 1s 0.9s forwards;
+        }
+        .hero-cta:hover {
+            background: var(--rojo-medio);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeIn 1s 1.5s forwards;
+        }
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: rgba(255,255,255,0.4);
+            stroke-width: 2;
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* =====================================================
+           SECCIONES - ESTILOS GENERALES
+           ===================================================== */
+        .section {
+            padding: 6rem 0;
+        }
+        .section-dark {
+            background: var(--negro);
+            color: var(--blanco);
+        }
+        .section-light {
+            background: var(--blanco);
+        }
+        .section-gray {
+            background: var(--gris-fondo);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header .section-line {
+            display: inline-block;
+            width: 50px;
+            height: 2px;
+            background: var(--rojo-oscuro);
+            margin-bottom: 1rem;
+        }
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+        .section-header p {
+            font-size: 1rem;
+            color: var(--gris-medio);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-dark .section-header p {
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* =====================================================
+           ÁREAS DE PRÁCTICA
+           ===================================================== */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .area-card {
+            background: var(--blanco);
+            border: 1px solid rgba(0,0,0,0.08);
+            padding: 2.5rem 2rem;
+            transition: var(--transicion);
+            position: relative;
+            overflow: hidden;
+        }
+        .area-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--rojo-oscuro);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .area-card:hover::before {
+            transform: scaleX(1);
+        }
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        .area-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1.5rem;
+        }
+        .area-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--rojo-oscuro);
+        }
+        .area-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--negro);
+        }
+        .area-card p {
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           ESTADÍSTICAS (CASOS DE ÉXITO)
+           ===================================================== */
+        .stats-section {
+            background: var(--negro);
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 0.5rem;
+        }
+        .stat-number span {
+            color: var(--rojo-medio);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Casos destacados */
+        .casos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+        .caso-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 2rem;
+            transition: var(--transicion);
+        }
+        .caso-card:hover {
+            border-color: var(--rojo-oscuro);
+            background: rgba(139, 0, 0, 0.05);
+        }
+        .caso-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--rojo-oscuro);
+            color: var(--blanco);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+        .caso-card h3 {
+            font-size: 1.1rem;
+            color: var(--blanco);
+            margin-bottom: 0.75rem;
+        }
+        .caso-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+        }
+        .caso-resultado {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.85rem;
+            color: var(--rojo-medio);
+            font-weight: 600;
+        }
+
+        /* =====================================================
+           SOBRE NOSOTROS
+           ===================================================== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .about-text p {
+            font-size: 0.95rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+        .valores-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .valor-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .valor-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .valor-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--rojo-oscuro);
+        }
+        .valor-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .valor-item p {
+            font-size: 0.85rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 0;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--rojo-oscuro);
+            z-index: -1;
+        }
+
+        /* Equipo */
+        .equipo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .equipo-card {
+            text-align: center;
+            transition: var(--transicion);
+        }
+        .equipo-card:hover {
+            transform: translateY(-5px);
+        }
+        .equipo-foto {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .equipo-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .equipo-card:hover .equipo-foto img {
+            transform: scale(1.05);
+        }
+        .equipo-foto::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--rojo-oscuro);
+        }
+        .equipo-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        .equipo-card .especialidad {
+            font-size: 0.8rem;
+            color: var(--rojo-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* =====================================================
+           TESTIMONIOS
+           ===================================================== */
+        .testimonios-section {
+            background: var(--gris-fondo);
+        }
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonio-card {
+            background: var(--blanco);
+            padding: 2.5rem 2rem;
+            border-left: 3px solid var(--rojo-oscuro);
+            position: relative;
+        }
+        .testimonio-card .quote-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 30px;
+            height: 30px;
+            opacity: 0.1;
+        }
+        .testimonio-card .quote-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--negro);
+        }
+        .testimonio-card p {
+            font-size: 0.95rem;
+            color: var(--gris-oscuro);
+            font-style: italic;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+        .testimonio-autor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .testimonio-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 0;
+            background: var(--gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--rojo-oscuro);
+        }
+        .testimonio-info h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .testimonio-info span {
+            font-size: 0.8rem;
+            color: var(--gris-medio);
+        }
+
+        /* =====================================================
+           CONTACTO
+           ===================================================== */
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contacto-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--blanco);
+        }
+        .contacto-info > p {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        .contacto-datos {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contacto-dato {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .contacto-dato-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .contacto-dato-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--rojo-medio);
+        }
+        .contacto-dato h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .contacto-dato p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Formulario */
+        .contacto-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 2.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--rojo-oscuro);
+            background: rgba(255,255,255,0.08);
+        }
+        .form-group input.error,
+        .form-group textarea.error {
+            border-color: #ff4444;
+        }
+        .form-group .error-msg {
+            font-size: 0.75rem;
+            color: #ff4444;
+            margin-top: 0.4rem;
+            display: none;
+        }
+        .form-group textarea {
+            height: 140px;
+            resize: vertical;
+        }
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--rojo-oscuro);
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+        .form-submit:hover {
+            background: var(--rojo-medio);
+        }
+        .form-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .form-success {
+            display: none;
+            padding: 1rem;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Mapa placeholder */
+        .mapa-container {
+            margin-top: 4rem;
+            width: 100%;
+            height: 300px;
+            background: var(--negro-suave);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .mapa-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+        .footer {
+            background: var(--negro);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 4rem 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 1rem;
+        }
+        .footer-brand .logo-text span {
+            color: var(--rojo-medio);
+        }
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.8;
+        }
+        .footer h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--blanco);
+            margin-bottom: 1.5rem;
+        }
+        .footer-links a {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            padding: 0.3rem 0;
+            transition: var(--transicion);
+        }
+        .footer-links a:hover {
+            color: var(--blanco);
+            padding-left: 5px;
+        }
+        .footer-contact p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-contact p svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--rojo-medio);
+            flex-shrink: 0;
+        }
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+        }
+        .footer-bottom a {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            transition: var(--transicion);
+        }
+        .footer-bottom a:hover {
+            color: var(--blanco);
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .about-image::before {
+                display: none;
+            }
+            .about-image img {
+                height: 350px;
+            }
+            .contacto-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .section {
+                padding: 4rem 0;
+            }
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+            .areas-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            .casos-grid {
+                grid-template-columns: 1fr;
+            }
+            .equipo-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .testimonios-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .equipo-grid {
+                grid-template-columns: 1fr;
+            }
+            .contacto-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#inicio" class="navbar-logo">
+                <div class="logo-icon">
+                    <!-- Icono de balanza de justicia -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C11.5 2 11 2.2 10.6 2.6L4 10H7L12 4L17 10H20L13.4 2.6C13 2.2 12.5 2 12 2ZM4 12C3.4 12 3 12.4 3 13V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V13C21 12.4 20.6 12 20 12H16L12 7L8 12H4Z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Montero <span>&</span> Asociados</div>
+            </a>
+            <div class="navbar-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#areas">Áreas de Práctica</a>
+                <a href="#casos">Casos de Éxito</a>
+                <a href="#nosotros">Sobre Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="hamburger" id="hamburger" aria-label="Menú" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="#areas" class="mobile-link">Áreas de Práctica</a>
+        <a href="#casos" class="mobile-link">Casos de Éxito</a>
+        <a href="#nosotros" class="mobile-link">Sobre Nosotros</a>
+        <a href="#contacto" class="mobile-link">Contacto</a>
+    </div>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-line"></div>
+            <h1>Defensa legal con <span>experiencia</span> y resultados</h1>
+            <p>Más de 25 años protegiendo los derechos de nuestros clientes con rigor profesional, ética inquebrantable y un compromiso absoluto con la excelencia jurídica.</p>
+            <a href="#contacto" class="hero-cta">Solicitar Asesoría</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         ÁREAS DE PRÁCTICA
+         ===================================================== -->
+    <section class="section section-gray" id="areas">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-line"></div>
+                <h2>Áreas de Práctica</h2>
+                <p>Ofrecemos asesoría integral en las principales ramas del derecho, con un enfoque estratégico orientado a resultados.</p>
+            </div>
+            <div class="areas-grid">
+                <!-- Derecho Penal -->
+                <div class="area-card reveal" style="transition-delay: 0.1s">
+                    <div class="area-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 11.99H19C18.47 16.11 15.72 19.78 12 20.93V12H5V6.3L12 3.19V11.99Z"/>
+                        </svg>
+                    </div>
+                    <h3>Derecho Penal</h3>
+                    <p>Defensa penal especializada en delitos económicos, fraude, delitos contra la persona y asistencia a detenidos las 24 horas.</p>
+                </div>
+                <!-- Derecho Civil -->
+                <div class="area-card reveal" style="transition-delay: 0.2s">
+                    <div class="area-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.89 22 5.99 22H18C19.1 22 20 21.1 20 20V8L14 2ZM16 18H8V16H16V18ZM16 14H8V12H16V14ZM13 9V3.5L18.5 9H13Z"/>
+                        </svg>
+                    </div>
+                    <h3>Derecho Civil</h3>
+                    <p>Resolución de conflictos civiles, contratos, herencias, sucesiones, reclamaciones de deuda y responsabilidad civil.</p>
+                </div>
+                <!-- Derecho Laboral -->
+                <div class="area-card reveal" style="transition-delay: 0.3s">
+                    <div class="area-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 6H16V4C16 2.89 15.11 2 14 2H10C8.89 2 8 2.89 8 4V6H4C2.89 6 2 6.89 2 8V19C2 20.11 2.89 21 4 21H20C21.11 21 22 20.11 22 19V8C22 6.89 21.11 6 20 6ZM10 4H14V6H10V4ZM12 17C9.24 17 7 14.76 7 12H17C17 14.76 14.76 17 12 17Z"/>
+                        </svg>
+                    </div>
+                    <h3>Derecho Laboral</h3>
+                    <p>Asesoría en relaciones laborales, despidos improcedentes, acoso laboral, negociación colectiva y cumplimiento normativo.</p>
+                </div>
+                <!-- Derecho Corporativo -->
+                <div class="area-card reveal" style="transition-delay: 0.4s">
+                    <div class="area-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 7V3H2V21H22V7H12ZM6 19H4V17H6V19ZM6 15H4V13H6V15ZM6 11H4V9H6V11ZM6 7H4V5H6V7ZM10 19H8V17H10V19ZM10 15H8V13H10V15ZM10 11H8V9H10V11ZM10 7H8V5H10V7ZM20 19H12V17H14V15H12V13H14V11H12V9H20V19ZM18 11H16V13H18V11ZM18 15H16V17H18V15Z"/>
+                        </svg>
+                    </div>
+                    <h3>Derecho Corporativo</h3>
+                    <p>Constitución de sociedades, fusiones y adquisiciones, gobierno corporativo, compliance y asesoría fiscal empresarial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CASOS DE ÉXITO / ESTADÍSTICAS
+         ===================================================== -->
+    <section class="section stats-section" id="casos">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-line"></div>
+                <h2 style="color: var(--blanco)">Datos de Victoria</h2>
+                <p>Resultados que respaldan nuestra trayectoria y compromiso con la excelencia jurídica.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item reveal" style="transition-delay: 0.1s">
+                    <div class="stat-number"><span class="counter" data-target="97">0</span><span>%</span></div>
+                    <div class="stat-label">Casos Ganados</div>
+                </div>
+                <div class="stat-item reveal" style="transition-delay: 0.2s">
+                    <div class="stat-number"><span class="counter" data-target="25">0</span><span>+</span></div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+                <div class="stat-item reveal" style="transition-delay: 0.3s">
+                    <div class="stat-number"><span class="counter" data-target="1500">0</span><span>+</span></div>
+                    <div class="stat-label">Clientes Atendidos</div>
+                </div>
+                <div class="stat-item reveal" style="transition-delay: 0.4s">
+                    <div class="stat-number"><span class="counter" data-target="350">0</span><span>+</span></div>
+                    <div class="stat-label">Casos al Año</div>
+                </div>
+            </div>
+
+            <!-- Casos destacados -->
+            <div class="casos-grid">
+                <div class="caso-card reveal" style="transition-delay: 0.2s">
+                    <span class="caso-tag">Derecho Corporativo</span>
+                    <h3>Fusión empresarial del sector tecnológico</h3>
+                    <p>Asesoramos en la fusión de dos empresas tecnológicas valorada en 45 millones de euros, garantizando el cumplimiento normativo y la protección de activos.</p>
+                    <div class="caso-resultado">Resultado: Operación completada con éxito sin litigios.</div>
+                </div>
+                <div class="caso-card reveal" style="transition-delay: 0.3s">
+                    <span class="caso-tag">Derecho Penal</span>
+                    <h3>Defensa en caso de fraude corporativo</h3>
+                    <p>Defendimos a un directivo acusado de fraude financiero, logrando la absolución tras una exhaustiva investigación y estrategia procesal.</p>
+                    <div class="caso-resultado">Resultado: Absolución total del cliente.</div>
+                </div>
+                <div class="caso-card reveal" style="transition-delay: 0.4s">
+                    <span class="caso-tag">Derecho Laboral</span>
+                    <h3>Negociación colectiva de 500 empleados</h3>
+                    <p>Representamos al comité de empresa en la negociación de un convenio colectivo que mejoró las condiciones laborales de más de 500 trabajadores.</p>
+                    <div class="caso-resultado">Resultado: Acuerdo favorable para el 92% de los trabajadores.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SOBRE NOSOTROS
+         ===================================================== -->
+    <section class="section section-light" id="nosotros">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-line"></div>
+                <h2>Sobre Nosotros</h2>
+                <p>Una firma fundada en la tradición jurídica y la innovación estratégica.</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text reveal-left">
+                    <h3>Nuestra Historia</h3>
+                    <p>Fundado en 1998 por el Dr. Alejandro Montero, nuestro bufete nació con la misión de ofrecer servicios legales de la más alta calidad, combinando el rigor académico con un enfoque práctico y orientado a resultados.</p>
+                    <p>A lo largo de más de dos décadas, nos hemos consolidado como una referencia en el ejercicio del derecho, ampliando nuestro equipo con profesionales de reconocida trayectoria en diversas especialidades jurídicas.</p>
+                    <div class="valores-list">
+                        <div class="valor-item">
+                            <div class="valor-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Ética Profesional</h4>
+                                <p>Actuamos con integridad absoluta en cada caso que asumimos.</p>
+                            </div>
+                        </div>
+                        <div class="valor-item">
+                            <div class="valor-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Compromiso Total</h4>
+                                <p>Dedicación completa a la defensa de los intereses de nuestros clientes.</p>
+                            </div>
+                        </div>
+                        <div class="valor-item">
+                            <div class="valor-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Confidencialidad</h4>
+                                <p>Máxima discreción y protección de la información de nuestros clientes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image reveal-right">
+                    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=800&q=80" alt="Interior de oficina legal del bufete Montero & Asociados" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Equipo -->
+            <div class="equipo-grid">
+                <div class="equipo-card reveal" style="transition-delay: 0.1s">
+                    <div class="equipo-foto">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Dr. Alejandro Montero - Socio Fundador" loading="lazy">
+                    </div>
+                    <h3>Dr. Alejandro Montero</h3>
+                    <span class="especialidad">Socio Fundador — Derecho Corporativo</span>
+                </div>
+                <div class="equipo-card reveal" style="transition-delay: 0.2s">
+                    <div class="equipo-foto">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Dra. Carmen Velasco — Socia Directora" loading="lazy">
+                    </div>
+                    <h3>Dra. Carmen Velasco</h3>
+                    <span class="especialidad">Socia Directora — Derecho Penal</span>
+                </div>
+                <div class="equipo-card reveal" style="transition-delay: 0.3s">
+                    <div class="equipo-foto">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Lic. Roberto Ibáñez — Asociado Senior" loading="lazy">
+                    </div>
+                    <h3>Lic. Roberto Ibáñez</h3>
+                    <span class="especialidad">Asociado Senior — Derecho Laboral</span>
+                </div>
+                <div class="equipo-card reveal" style="transition-delay: 0.4s">
+                    <div class="equipo-foto">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Dra. Isabel Navarro — Asociada" loading="lazy">
+                    </div>
+                    <h3>Dra. Isabel Navarro</h3>
+                    <span class="especialidad">Asociada — Derecho Civil</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         TESTIMONIOS
+         ===================================================== -->
+    <section class="section testimonios-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-line"></div>
+                <h2>Testimonios de Clientes</h2>
+                <p>La confianza de nuestros clientes es nuestro mayor reconocimiento.</p>
+            </div>
+            <div class="testimonios-grid">
+                <div class="testimonio-card reveal" style="transition-delay: 0.1s">
+                    <div class="quote-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    </div>
+                    <p>El equipo de Montero & Asociados manejó nuestro caso de fusión empresarial con una profesionalidad impecable. Su atención al detalle y conocimiento del derecho corporativo fueron determinantes para el éxito de la operación.</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">MR</div>
+                        <div class="testimonio-info">
+                            <h4>Miguel Rodríguez</h4>
+                            <span>CEO, TechSolutions S.A.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card reveal" style="transition-delay: 0.2s">
+                    <div class="quote-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    </div>
+                    <p>Cuando enfrenté una acusación injusta, la Dra. Velasco y su equipo me brindaron una defensa excepcional. Su estrategia fue brillante y el resultado superó todas mis expectativas. Estaré eternamente agradecido.</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">JL</div>
+                        <div class="testimonio-info">
+                            <h4>Javier López</h4>
+                            <span>Empresario</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonio-card reveal" style="transition-delay: 0.3s">
+                    <div class="quote-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                    </div>
+                    <p>Tras un despido improcedente, el Lic. Ibáñez logró que mi empresa me indemnizara justamente. Su conocimiento del derecho laboral y su firmeza en la negociación fueron fundamentales para mi caso.</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">AG</div>
+                        <div class="testimonio-info">
+                            <h4>Ana García</h4>
+                            <span>Directora de Proyectos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CONTACTO
+         ===================================================== -->
+    <section class="section section-dark" id="contacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-line"></div>
+                <h2 style="color: var(--blanco)">Contacto</h2>
+                <p>Estamos a su disposición para evaluar su caso y ofrecerle la mejor estrategia legal.</p>
+            </div>
+            <div class="contacto-grid">
+                <div class="contacto-info reveal-left">
+                    <h3>Información de Contacto</h3>
+                    <p>Visítenos en nuestras oficinas o comuníquese con nosotros para agendar una consulta inicial sin compromiso.</p>
+                    <div class="contacto-datos">
+                        <div class="contacto-dato">
+                            <div class="contacto-dato-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p>Av. de la Constitución 24, Planta 8<br>28001 Madrid, España</p>
+                            </div>
+                        </div>
+                        <div class="contacto-dato">
+                            <div class="contacto-dato-icon">
+                                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>+34 91 234 56 78<br>+34 600 123 456 (urgencias)</p>
+                            </div>
+                        </div>
+                        <div class="contacto-dato">
+                            <div class="contacto-dato-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@monteroasociados.es<br>consultas@monteroasociados.es</p>
+                            </div>
+                        </div>
+                        <div class="contacto-dato">
+                            <div class="contacto-dato-icon">
+                                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Horario</h4>
+                                <p>Lunes a Viernes: 9:00 – 19:00<br>Sábados: 10:00 – 14:00 (con cita previa)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacto-form reveal-right">
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Su nombre completo" required>
+                            <span class="error-msg" id="nombreError">Por favor, ingrese su nombre completo.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                            <span class="error-msg" id="emailError">Por favor, ingrese un correo electrónico válido.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono (opcional)</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Describa brevemente su consulta..." required></textarea>
+                            <span class="error-msg" id="mensajeError">Por favor, ingrese un mensaje (mínimo 20 caracteres).</span>
+                        </div>
+                        <button type="submit" class="form-submit" id="submitBtn">Enviar Consulta</button>
+                        <div class="form-success" id="formSuccess">
+                            ✓ Su mensaje ha sido enviado correctamente. Nos pondremos en contacto con usted en las próximas 24 horas.
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Mapa placeholder -->
+            <div class="mapa-container reveal">
+                <span>Mapa — Av. de la Constitución 24, 28001 Madrid</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">Montero <span>&</span> Asociados</div>
+                    <p>Bufete de abogados fundado en 1998, especializado en derecho penal, civil, laboral y corporativo. Más de 25 años de experiencia defendiendo los derechos de nuestros clientes con excelencia y ética profesional.</p>
+                </div>
+                <div>
+                    <h4>Navegación</h4>
+                    <div class="footer-links">
+                        <a href="#inicio">Inicio</a>
+                        <a href="#areas">Áreas de Práctica</a>
+                        <a href="#casos">Casos de Éxito</a>
+                        <a href="#nosotros">Sobre Nosotros</a>
+                        <a href="#contacto">Contacto</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Áreas Legales</h4>
+                    <div class="footer-links">
+                        <a href="#areas">Derecho Penal</a>
+                        <a href="#areas">Derecho Civil</a>
+                        <a href="#areas">Derecho Laboral</a>
+                        <a href="#areas">Derecho Corporativo</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <div class="footer-contact">
+                        <p>
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Av. de la Constitución 24, Madrid
+                        </p>
+                        <p>
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            +34 91 234 56 78
+                        </p>
+                        <p>
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            info@monteroasociados.es
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Montero & Asociados. Todos los derechos reservados.</p>
+                <div>
+                    <a href="#">Aviso Legal</a> &nbsp;|&nbsp;
+                    <a href="#">Política de Privacidad</a> &nbsp;|&nbsp;
+                    <a href="#">Política de Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+    <script>
+        /* =====================================================
+           NAVBAR - Efecto scroll y menú hamburguesa
+           ===================================================== */
+        (function() {
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            // Cambiar estilo del navbar al hacer scroll
+            function handleNavbarScroll() {
+                if (window.scrollY > 80) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleNavbarScroll);
+            handleNavbarScroll(); // Ejecutar al cargar
+
+            // Toggle menú hamburguesa
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Cerrar menú al hacer clic en un enlace
+            mobileLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            // Cerrar menú con tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        })();
+
+        /* =====================================================
+           ANIMACIONES DE REVEAL AL SCROLL
+           ===================================================== */
+        (function() {
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+            function checkReveal() {
+                var windowHeight = window.innerHeight;
+                var revealPoint = 100;
+
+                revealElements.forEach(function(el) {
+                    var elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - revealPoint) {
+                        el.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', checkReveal);
+            window.addEventListener('load', checkReveal);
+            checkReveal();
+        })();
+
+        /* =====================================================
+           CONTADORES ANIMADOS (ESTADÍSTICAS)
+           ===================================================== */
+        (function() {
+            var counters = document.querySelectorAll('.counter');
+            var countersAnimated = false;
+
+            function animateCounters() {
+                if (countersAnimated) return;
+
+                // Verificar si la sección de estadísticas es visible
+                var statsSection = document.getElementById('casos');
+                if (!statsSection) return;
+
+                var rect = statsSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.75 && rect.bottom > 0) {
+                    countersAnimated = true;
+
+                    counters.forEach(function(counter) {
+                        var target = parseInt(counter.getAttribute('data-target'));
+                        var duration = 2000; // 2 segundos
+                        var startTime = null;
+                        var startValue = 0;
+
+                        function updateCounter(timestamp) {
+                            if (!startTime) startTime = timestamp;
+                            var progress = Math.min((timestamp - startTime) / duration, 1);
+
+                            // Easing: ease-out cubic
+                            var easedProgress = 1 - Math.pow(1 - progress, 3);
+                            var currentValue = Math.floor(easedProgress * target);
+
+                            counter.textContent = currentValue.toLocaleString('es-ES');
+
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target.toLocaleString('es-ES');
+                            }
+                        }
+
+                        requestAnimationFrame(updateCounter);
+                    });
+                }
+            }
+
+            window.addEventListener('scroll', animateCounters);
+            window.addEventListener('load', animateCounters);
+        })();
+
+        /* =====================================================
+           FORMULARIO DE CONTACTO - VALIDACIÓN
+           ===================================================== */
+        (function() {
+            var form = document.getElementById('contactForm');
+            var submitBtn = document.getElementById('submitBtn');
+            var formSuccess = document.getElementById('formSuccess');
+
+            // Campos y sus validaciones
+            var fields = {
+                nombre: {
+                    element: document.getElementById('nombre'),
+                    error: document.getElementById('nombreError'),
+                    validate: function(value) {
+                        return value.trim().length >= 2;
+                    }
+                },
+                email: {
+                    element: document.getElementById('email'),
+                    error: document.getElementById('emailError'),
+                    validate: function(value) {
+                        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        return emailRegex.test(value.trim());
+                    }
+                },
+                mensaje: {
+                    element: document.getElementById('mensaje'),
+                    error: document.getElementById('mensajeError'),
+                    validate: function(value) {
+                        return value.trim().length >= 20;
+                    }
+                }
+            };
+
+            // Validar un campo individual
+            function validateField(fieldName) {
+                var field = fields[fieldName];
+                var isValid = field.validate(field.element.value);
+
+                if (!isValid) {
+                    field.element.classList.add('error');
+                    field.error.style.display = 'block';
+                } else {
+                    field.element.classList.remove('error');
+                    field.error.style.display = 'none';
+                }
+
+                return isValid;
+            }
+
+            // Validar en tiempo real (al salir del campo)
+            Object.keys(fields).forEach(function(fieldName) {
+                fields[fieldName].element.addEventListener('blur', function() {
+                    if (fields[fieldName].element.value.length > 0) {
+                        validateField(fieldName);
+                    }
+                });
+
+                // Limpiar error al escribir
+                fields[fieldName].element.addEventListener('input', function() {
+                    if (fields[fieldName].element.classList.contains('error')) {
+                        validateField(fieldName);
+                    }
+                });
+            });
+
+            // Envío del formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                var allValid = true;
+
+                // Validar todos los campos requeridos
+                Object.keys(fields).forEach(function(fieldName) {
+                    if (!validateField(fieldName)) {
+                        allValid = false;
+                    }
+                });
+
+                if (!allValid) return;
+
+                // Simular envío
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+
+                setTimeout(function() {
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar Consulta';
+                    formSuccess.style.display = 'block';
+
+                    // Ocultar mensaje de éxito después de 5 segundos
+                    setTimeout(function() {
+                        formSuccess.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            });
+        })();
+
+        /* =====================================================
+           SCROLL SUAVE PARA LINKS INTERNOS
+           ===================================================== */
+        (function() {
+            var anchors = document.querySelectorAll('a[href^="#"]');
+
+            anchors.forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    var targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        var navHeight = document.getElementById('navbar').offsetHeight;
+                        var targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
+

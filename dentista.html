@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentaSmile Clínica Dental - Tu sonrisa perfecta</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5/latin.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-poppins@5/latin.css" rel="stylesheet">
+    <style>
+        /* ============================================
+           VARIABLES Y RESET
+           ============================================ */
+        :root {
+            --pink-primary: #ff6fa5;
+            --pink-light: #ffc0cb;
+            --pink-lighter: #ffe0e8;
+            --pink-dark: #e5558a;
+            --white: #ffffff;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            --shadow-pink: 0 10px 30px rgba(255,111,165,0.3);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--gray-700);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+           ANIMACIONES
+           ============================================ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-100%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+            to { opacity: 1; transform: rotate(0) scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ============================================
+           NAVBAR
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+            padding: 12px 0;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            padding: 8px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .navbar__logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-light));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-pink);
+        }
+
+        .navbar__logo span {
+            color: var(--pink-primary);
+        }
+
+        .navbar__links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar__links a {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .navbar__links a:hover,
+        .navbar__links a.active {
+            color: var(--pink-primary);
+            background: var(--pink-lighter);
+        }
+
+        .navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar__whatsapp {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #25D366;
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .navbar__whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37,211,102,0.4);
+        }
+
+        .navbar__whatsapp svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border: none;
+            background: none;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--gray-700);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 999;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 100px 30px 30px;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 16px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--pink-primary);
+            padding-left: 10px;
+        }
+
+        .mobile-menu__whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 16px;
+            background: #25D366;
+            color: white;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--white) 0%, var(--pink-lighter) 100%);
+        }
+
+        .hero__bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        .hero__overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--white) 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 120px 0;
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: var(--pink-lighter);
+            color: var(--pink-primary);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero__badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--pink-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .hero__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero__title span {
+            color: var(--pink-primary);
+            position: relative;
+        }
+
+        .hero__title span::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--pink-light);
+            opacity: 0.4;
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .hero__subtitle {
+            font-size: 1.15rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero__actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .btn--primary {
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+            color: white;
+            box-shadow: var(--shadow-pink);
+        }
+
+        .btn--primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255,111,165,0.4);
+        }
+
+        .btn--secondary {
+            background: var(--white);
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn--secondary:hover {
+            border-color: var(--pink-primary);
+            color: var(--pink-primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero__stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+            opacity: 0;
+        }
+
+        .hero__stat {
+            text-align: center;
+        }
+
+        .hero__stat-number {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--pink-primary);
+        }
+
+        .hero__stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+
+        .hero__decoration {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 120px;
+            height: 120px;
+            background: var(--pink-lighter);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero__decoration--2 {
+            top: 100px;
+            right: 30%;
+            width: 80px;
+            height: 80px;
+            background: var(--pink-light);
+            animation-delay: 2s;
+        }
+
+        /* ============================================
+           SECTION COMMON STYLES
+           ============================================ */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section__header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: var(--pink-lighter);
+            color: var(--pink-primary);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section__title span {
+            color: var(--pink-primary);
+        }
+
+        .section__description {
+            font-size: 1.05rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           TRATAMIENTOS
+           ============================================ */
+        .tratamientos {
+            background: var(--gray-50);
+        }
+
+        .tratamientos__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .tratamiento-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tratamiento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink-primary), var(--pink-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .tratamiento-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tratamiento-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .tratamiento-card__icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--pink-lighter), var(--pink-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .tratamiento-card:hover .tratamiento-card__icon {
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+            transform: rotateY(180deg);
+        }
+
+        .tratamiento-card:hover .tratamiento-card__icon svg {
+            color: white;
+        }
+
+        .tratamiento-card__title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 12px;
+        }
+
+        .tratamiento-card__desc {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tratamiento-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--pink-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tratamiento-card__link:hover {
+            gap: 12px;
+        }
+
+        /* ============================================
+           RESULTADOS / ANTES Y DESPUÉS
+           ============================================ */
+        .resultados__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .resultado-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .resultado-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .resultado-card__image-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .resultado-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .resultado-card:hover .resultado-card__image {
+            transform: scale(1.05);
+        }
+
+        .resultado-card__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+
+        .resultado-card:hover .resultado-card__overlay {
+            opacity: 1;
+        }
+
+        .resultado-card__label {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .resultado-card__badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 6px 14px;
+            background: var(--pink-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .resultado-card__info {
+            padding: 20px;
+            background: var(--white);
+        }
+
+        .resultado-card__title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .resultado-card__type {
+            font-size: 0.85rem;
+            color: var(--pink-primary);
+            font-weight: 500;
+        }
+
+        .resultado-card__zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 56px;
+            height: 56px;
+            background: var(--pink-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .resultado-card:hover .resultado-card__zoom {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox__content {
+            max-width: 80%;
+            max-height: 80vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            animation: scaleIn 0.4s ease;
+        }
+
+        .lightbox__content img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .lightbox__close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .lightbox__close:hover {
+            background: var(--pink-primary);
+        }
+
+        .lightbox__nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .lightbox__nav:hover {
+            background: var(--pink-primary);
+        }
+
+        .lightbox__prev { left: 20px; }
+        .lightbox__next { right: 20px; }
+
+        /* ============================================
+           TESTIMONIOS / CLIENTES
+           ============================================ */
+        .testimonios {
+            background: linear-gradient(135deg, var(--pink-lighter) 0%, var(--white) 100%);
+        }
+
+        .testimonios__slider {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonios__track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonio-card {
+            min-width: 100%;
+            padding: 0 40px;
+        }
+
+        .testimonio-card__inner {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonio-card__quote {
+            position: absolute;
+            top: -10px;
+            left: 40px;
+            font-size: 6rem;
+            color: var(--pink-lighter);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonio-card__stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .testimonio-card__star {
+            color: #FFB800;
+            font-size: 1.2rem;
+        }
+
+        .testimonio-card__text {
+            font-size: 1.15rem;
+            color: var(--gray-600);
+            line-height: 1.8;
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+
+        .testimonio-card__author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .testimonio-card__avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--pink-light);
+        }
+
+        .testimonio-card__name {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--gray-800);
+            font-size: 1.05rem;
+        }
+
+        .testimonio-card__role {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+
+        .testimonios__controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .testimonios__btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-200);
+            background: var(--white);
+            color: var(--gray-600);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .testimonios__btn:hover {
+            background: var(--pink-primary);
+            border-color: var(--pink-primary);
+            color: white;
+        }
+
+        .testimonios__dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .testimonios__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--gray-300);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonios__dot.active {
+            background: var(--pink-primary);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* ============================================
+           SOBRE NOSOTROS
+           ============================================ */
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about__image-wrapper {
+            position: relative;
+        }
+
+        .about__image {
+            border-radius: var(--radius-xl);
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .about__image-accent {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-light));
+            border-radius: var(--radius-xl);
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .about__experience {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--pink-primary);
+            color: white;
+            padding: 20px 28px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-pink);
+        }
+
+        .about__experience-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about__experience-text {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .about__content {
+            padding: 20px 0;
+        }
+
+        .about__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about__title span {
+            color: var(--pink-primary);
+        }
+
+        .about__text {
+            font-size: 1.05rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .about__values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .about__value {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .about__value:hover {
+            background: var(--pink-lighter);
+            transform: translateX(5px);
+        }
+
+        .about__value-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--pink-lighter);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-primary);
+            flex-shrink: 0;
+        }
+
+        .about__value-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        /* ============================================
+           CONTACTO
+           ============================================ */
+        .contacto {
+            background: var(--gray-50);
+        }
+
+        .contacto__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contacto__form-wrapper {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contacto__form-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .contacto__form-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            color: var(--gray-700);
+            transition: var(--transition);
+            background: var(--gray-50);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--pink-primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(255,111,165,0.1);
+        }
+
+        .form-group input.error,
+        .form-group textarea.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .form-group .error-message {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-group .error-message.visible {
+            display: block;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form__submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .form__submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-pink);
+        }
+
+        .form__submit:active {
+            transform: translateY(0);
+        }
+
+        .form__success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #ecfdf5;
+            border-radius: var(--radius-md);
+            margin-top: 16px;
+        }
+
+        .form__success.visible {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .form__success-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .form__success-text {
+            font-weight: 600;
+            color: #059669;
+        }
+
+        .contacto__info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contacto__info-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .contacto__info-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(5px);
+        }
+
+        .contacto__info-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--pink-lighter);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-primary);
+            flex-shrink: 0;
+            font-size: 1.3rem;
+        }
+
+        .contacto__info-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .contacto__info-text {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        .contacto__map {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 220px;
+            background: var(--gray-200);
+            position: relative;
+        }
+
+        .contacto__map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contacto__map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           REDES SOCIALES
+           ============================================ */
+        .social {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .social__grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .social__link {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social__link--instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .social__link--facebook {
+            background: #1877F2;
+        }
+
+        .social__link--whatsapp {
+            background: #25D366;
+        }
+
+        .social__link--tiktok {
+            background: #010101;
+        }
+
+        .social__link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .social__link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .social__link:hover::after {
+            transform: translateX(0);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--gray-900);
+            color: var(--gray-400);
+            padding: 60px 0 0;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--gray-800);
+        }
+
+        .footer__brand {
+            max-width: 300px;
+        }
+
+        .footer__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer__logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-light));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .footer__logo span {
+            color: var(--pink-primary);
+        }
+
+        .footer__text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer__social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            transition: var(--transition);
+        }
+
+        .footer__social-link:hover {
+            background: var(--pink-primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer__heading {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer__links a {
+            display: block;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            transition: var(--transition);
+        }
+
+        .footer__links a:hover {
+            color: var(--pink-primary);
+            padding-left: 8px;
+        }
+
+        .footer__bottom {
+            padding: 24px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           WHATSAPP FLOTANTE
+           ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+            z-index: 900;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+        }
+
+        .whatsapp-float__tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--white);
+            color: var(--gray-700);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .whatsapp-float:hover .whatsapp-float__tooltip {
+            opacity: 1;
+        }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: var(--pink-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 800;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            box-shadow: var(--shadow-pink);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .about__grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about__image {
+                height: 400px;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar__links {
+                display: none;
+            }
+
+            .navbar__whatsapp {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero__bg {
+                width: 100%;
+                opacity: 0.2;
+            }
+
+            .hero__overlay {
+                width: 100%;
+                background: linear-gradient(180deg, var(--white) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0.5) 100%);
+            }
+
+            .hero__content {
+                max-width: 100%;
+                padding: 100px 0 60px;
+            }
+
+            .hero__stats {
+                gap: 24px;
+            }
+
+            .hero__stat-number {
+                font-size: 1.5rem;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .tratamientos__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resultados__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonio-card {
+                padding: 0 10px;
+            }
+
+            .testimonio-card__inner {
+                padding: 32px 24px;
+            }
+
+            .testimonio-card__text {
+                font-size: 1rem;
+            }
+
+            .about__values {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .social__grid {
+                gap: 16px;
+            }
+
+            .social__link {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .hero__stats {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .contacto__form-wrapper {
+                padding: 24px;
+            }
+        }
+
+        /* ============================================
+           LOADING ANIMATION
+           ============================================ */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            display: flex;
+            gap: 8px;
+        }
+
+        .loader__dot {
+            width: 12px;
+            height: 12px;
+            background: var(--pink-primary);
+            border-radius: 50%;
+            animation: loaderBounce 1.4s ease-in-out infinite both;
+        }
+
+        .loader__dot:nth-child(1) { animation-delay: -0.32s; }
+        .loader__dot:nth-child(2) { animation-delay: -0.16s; }
+        .loader__dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes loaderBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         LOADER
+         ============================================ -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader">
+            <div class="loader__dot"></div>
+            <div class="loader__dot"></div>
+            <div class="loader__dot"></div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         NAVBAR
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#inicio" class="navbar__logo">
+                <div class="navbar__logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C7.5 2 4 6 4 10c0 2 .5 4 1.5 5.5C6.5 17.5 8 20 10 20c1.5 0 2-1 2-1s.5 1 2 1c2 0 3.5-2.5 4.5-4.5C19.5 14 20 12 20 10c0-4-3.5-8-8-8z"/>
+                        <path d="M9 10c0-1.5 1.5-3 3-3s3 1.5 3 3"/>
+                    </svg>
+                </div>
+                Denta<span>Smile</span>
+            </a>
+
+            <div class="navbar__links" id="navLinks">
+                <a href="#inicio" class="active">Inicio</a>
+                <a href="#tratamientos">Tratamientos</a>
+                <a href="#resultados">Resultados</a>
+                <a href="#testimonios">Clientes</a>
+                <a href="#nosotros">Sobre Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <div class="navbar__actions">
+                <a href="https://wa.me/5491112345678" target="_blank" class="navbar__whatsapp">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#inicio">Inicio</a>
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#testimonios">Clientes</a>
+        <a href="#nosotros">Sobre Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/5491112345678" target="_blank" class="mobile-menu__whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chatea con nosotros
+        </a>
+    </div>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero" id="inicio">
+        <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/1750e8823-c25c-4de9-8dc9-f35510b6e23d.png" alt="Clínica dental moderna" class="hero__bg" loading="lazy">
+        <div class="hero__overlay"></div>
+        <div class="hero__decoration"></div>
+        <div class="hero__decoration hero__decoration--2"></div>
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__badge">
+                    <div class="hero__badge-dot"></div>
+                    Clínica Dental Premium
+                </div>
+                <h1 class="hero__title">
+                    Tu sonrisa perfecta <span>comienza aquí</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Ofrecemos tratamientos dentales de última generación con tecnología avanzada y un equipo de especialistas comprometidos con tu bienestar y tu mejor sonrisa.
+                </p>
+                <div class="hero__actions">
+                    <a href="#contacto" class="btn btn--primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Agenda tu cita
+                    </a>
+                    <a href="#tratamientos" class="btn btn--secondary">
+                        Ver tratamientos
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <div class="hero__stat-number">15+</div>
+                        <div class="hero__stat-label">Años de experiencia</div>
+                    </div>
+                    <div class="hero__stat">
+                        <div class="hero__stat-number">10K+</div>
+                        <div class="hero__stat-label">Pacientes felices</div>
+                    </div>
+                    <div class="hero__stat">
+                        <div class="hero__stat-number">98%</div>
+                        <div class="hero__stat-label">Satisfacción</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TRATAMIENTOS
+         ============================================ -->
+    <section class="section tratamientos" id="tratamientos">
+        <div class="container">
+            <div class="section__header reveal">
+                <div class="section__badge">✨ Nuestros servicios</div>
+                <h2 class="section__title">Tratamientos <span>especializados</span></h2>
+                <p class="section__description">Contamos con un amplio catálogo de tratamientos dentales para cuidar tu sonrisa con la mejor tecnología y los mejores profesionales.</p>
+            </div>
+            <div class="tratamientos__grid">
+                <!-- Card 1: Blanqueamiento -->
+                <div class="tratamiento-card reveal" style="transition-delay: 0.1s;">
+                    <div class="tratamiento-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2C7.5 2 4 6 4 10c0 2 .5 4 1.5 5.5C6.5 17.5 8 20 10 20c1.5 0 2-1 2-1s.5 1 2 1c2 0 3.5-2.5 4.5-4.5C19.5 14 20 12 20 10c0-4-3.5-8-8-8z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="tratamiento-card__title">Blanqueamiento Dental</h3>
+                    <p class="tratamiento-card__desc">Recupera el brillo natural de tus dientes con nuestro tratamiento profesional de blanqueamiento con tecnología LED.</p>
+                    <a href="#contacto" class="tratamiento-card__link">
+                        Saber más
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 2: Ortodoncia -->
+                <div class="tratamiento-card reveal" style="transition-delay: 0.2s;">
+                    <div class="tratamiento-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="20" height="12" rx="3"/>
+                            <path d="M8 6v12M16 6v12"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <h3 class="tratamiento-card__title">Ortodoncia Invisible</h3>
+                    <p class="tratamiento-card__desc">Alinea tus dientes de forma estética y cómoda con nuestros alineadores transparentes personalizados.</p>
+                    <a href="#contacto" class="tratamiento-card__link">
+                        Saber más
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 3: Implantes -->
+                <div class="tratamiento-card reveal" style="transition-delay: 0.3s;">
+                    <div class="tratamiento-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M8 6h8M8 10h8M8 14h8"/>
+                            <path d="M10 20l2 2 2-2"/>
+                        </svg>
+                    </div>
+                    <h3 class="tratamiento-card__title">Implantes Dentales</h3>
+                    <p class="tratamiento-card__desc">Reemplaza dientes perdidos con implantes de titanio de alta calidad para una sonrisa completa y funcional.</p>
+                    <a href="#contacto" class="tratamiento-card__link">
+                        Saber más
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 4: Limpieza -->
+                <div class="tratamiento-card reveal" style="transition-delay: 0.4s;">
+                    <div class="tratamiento-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18M3 12h18M3 18h18"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="tratamiento-card__title">Limpieza Profesional</h3>
+                    <p class="tratamiento-card__desc">Mantén tu boca sana con limpiezas profundas que eliminan placa, sarro y previenen enfermedades periodontales.</p>
+                    <a href="#contacto" class="tratamiento-card__link">
+                        Saber más
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 5: Carillas -->
+                <div class="tratamiento-card reveal" style="transition-delay: 0.5s;">
+                    <div class="tratamiento-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7l3-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tratamiento-card__title">Carillas Estéticas</h3>
+                    <p class="tratamiento-card__desc">Transforma tu sonrisa con carillas de porcelana ultrafinas que corrigen forma, color y tamaño de tus dientes.</p>
+                    <a href="#contacto" class="tratamiento-card__link">
+                        Saber más
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Card 6: Endodoncia -->
+                <div class="tratamiento-card reveal" style="transition-delay: 0.6s;">
+                    <div class="tratamiento-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 1 4 4c0 2-1 4-1 6v4a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-4c0-2-1-4-1-6a4 4 0 0 1 4-4z"/>
+                            <path d="M10 18v2a2 2 0 0 0 4 0v-2"/>
+                        </svg>
+                    </div>
+                    <h3 class="tratamiento-card__title">Endodoncia</h3>
+                    <p class="tratamiento-card__desc">Salva tus dientes dañados con tratamientos de conducto realizados con microscopio y técnicas avanzadas.</p>
+                    <a href="#contacto" class="tratamiento-card__link">
+                        Saber más
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         RESULTADOS (ANTES/DESPUÉS)
+         ============================================ -->
+    <section class="section" id="resultados">
+        <div class="container">
+            <div class="section__header reveal">
+                <div class="section__badge"> Galería</div>
+                <h2 class="section__title">Resultados que <span>hablan por sí solos</span></h2>
+                <p class="section__description">Descubre las transformaciones reales de nuestros pacientes. Cada sonrisa es una historia de éxito.</p>
+            </div>
+            <div class="resultados__grid">
+                <!-- Resultado 1 -->
+                <div class="resultado-card reveal-scale" style="transition-delay: 0.1s;" data-index="0" data-src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/106af058d-aa86-4d94-aa27-be61c1c97934.png">
+                    <div class="resultado-card__image-wrapper">
+                        <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/106af058d-aa86-4d94-aa27-be61c1c97934.png" alt="Blanqueamiento dental antes y después" class="resultado-card__image" loading="lazy">
+                        <span class="resultado-card__badge">Antes / Después</span>
+                        <div class="resultado-card__zoom">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </div>
+                        <div class="resultado-card__overlay">
+                            <span class="resultado-card__label">Click para ver en grande</span>
+                        </div>
+                    </div>
+                    <div class="resultado-card__info">
+                        <h4 class="resultado-card__title">Blanqueamiento Dental</h4>
+                        <span class="resultado-card__type">Tratamiento estético</span>
+                    </div>
+                </div>
+
+                <!-- Resultado 2 -->
+                <div class="resultado-card reveal-scale" style="transition-delay: 0.2s;" data-index="1" data-src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/1174b11c6-5dc2-477c-af99-90f5270a4b8e.png">
+                    <div class="resultado-card__image-wrapper">
+                        <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/1174b11c6-5dc2-477c-af99-90f5270a4b8e.png" alt="Sonrisa perfecta después del tratamiento" class="resultado-card__image" loading="lazy">
+                        <span class="resultado-card__badge">Resultado</span>
+                        <div class="resultado-card__zoom">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </div>
+                        <div class="resultado-card__overlay">
+                            <span class="resultado-card__label">Click para ver en grande</span>
+                        </div>
+                    </div>
+                    <div class="resultado-card__info">
+                        <h4 class="resultado-card__title">Sonrisa Perfecta</h4>
+                        <span class="resultado-card__type">Tratamiento completo</span>
+                    </div>
+                </div>
+
+                <!-- Resultado 3 -->
+                <div class="resultado-card reveal-scale" style="transition-delay: 0.3s;" data-index="2" data-src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/13df1043b-3aad-4e29-ad5b-cb3264c913a2.png">
+                    <div class="resultado-card__image-wrapper">
+                        <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/13df1043b-3aad-4e29-ad5b-cb3264c913a2.png" alt="Ortodoncia antes del tratamiento" class="resultado-card__image" loading="lazy">
+                        <span class="resultado-card__badge">Antes</span>
+                        <div class="resultado-card__zoom">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </div>
+                        <div class="resultado-card__overlay">
+                            <span class="resultado-card__label">Click para ver en grande</span>
+                        </div>
+                    </div>
+                    <div class="resultado-card__info">
+                        <h4 class="resultado-card__title">Ortodoncia - Antes</h4>
+                        <span class="resultado-card__type">Corrección dental</span>
+                    </div>
+                </div>
+
+                <!-- Resultado 4 -->
+                <div class="resultado-card reveal-scale" style="transition-delay: 0.4s;" data-index="3" data-src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/19b747863-2247-468e-b3f2-417441b8d689.png">
+                    <div class="resultado-card__image-wrapper">
+                        <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/19b747863-2247-468e-b3f2-417441b8d689.png" alt="Ortodoncia después del tratamiento" class="resultado-card__image" loading="lazy">
+                        <span class="resultado-card__badge">Después</span>
+                        <div class="resultado-card__zoom">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </div>
+                        <div class="resultado-card__overlay">
+                            <span class="resultado-card__label">Click para ver en grande</span>
+                        </div>
+                    </div>
+                    <div class="resultado-card__info">
+                        <h4 class="resultado-card__title">Ortodoncia - Después</h4>
+                        <span class="resultado-card__type">Corrección dental</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar">✕</button>
+        <button class="lightbox__nav lightbox__prev" id="lightboxPrev" aria-label="Anterior">‹</button>
+        <button class="lightbox__nav lightbox__next" id="lightboxNext" aria-label="Siguiente">›</button>
+        <div class="lightbox__content">
+            <img src="" alt="Imagen ampliada" id="lightboxImg">
+        </div>
+    </div>
+
+    <!-- ============================================
+         TESTIMONIOS / CLIENTES
+         ============================================ -->
+    <section class="section testimonios" id="testimonios">
+        <div class="container">
+            <div class="section__header reveal">
+                <div class="section__badge">💬 Testimonios</div>
+                <h2 class="section__title">Lo que dicen nuestros <span>pacientes</span></h2>
+                <p class="section__description">La satisfacción de nuestros pacientes es nuestra mayor recompensa. Conoce sus experiencias.</p>
+            </div>
+            <div class="testimonios__slider reveal">
+                <div class="testimonios__track" id="testimoniosTrack">
+                    <!-- Testimonio 1 -->
+                    <div class="testimonio-card">
+                        <div class="testimonio-card__inner">
+                            <div class="testimonio-card__quote">"</div>
+                            <div class="testimonio-card__stars">
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                            </div>
+                            <p class="testimonio-card__text">Excelente experiencia desde la primera consulta. El equipo es muy profesional y amable. Mi blanqueamiento quedó increíble, ¡ahora sonrío con total confianza!</p>
+                            <div class="testimonio-card__author">
+                                <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/1dd386cab-189c-489c-b8e7-f7a5c8ed6893.png" alt="María García" class="testimonio-card__avatar">
+                                <div>
+                                    <div class="testimonio-card__name">María García</div>
+                                    <div class="testimonio-card__role">Blanqueamiento Dental</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio 2 -->
+                    <div class="testimonio-card">
+                        <div class="testimonio-card__inner">
+                            <div class="testimonio-card__quote">"</div>
+                            <div class="testimonio-card__stars">
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                            </div>
+                            <p class="testimonio-card__text">Tenía mucho miedo de ir al dentista, pero en DentaSmile me hicieron sentir muy cómodo. El tratamiento de implantes fue un éxito total. ¡Los recomiendo al 100%!</p>
+                            <div class="testimonio-card__author">
+                                <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/19846de0a-e872-40c5-b9e0-1c4519057ac0.png" alt="Carlos Rodríguez" class="testimonio-card__avatar">
+                                <div>
+                                    <div class="testimonio-card__name">Carlos Rodríguez</div>
+                                    <div class="testimonio-card__role">Implantes Dentales</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio 3 -->
+                    <div class="testimonio-card">
+                        <div class="testimonio-card__inner">
+                            <div class="testimonio-card__quote">"</div>
+                            <div class="testimonio-card__stars">
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                                <span class="testimonio-card__star">★</span>
+                            </div>
+                            <p class="testimonio-card__text">La ortodoncia invisible cambió mi vida. Nadie notaba que llevaba alineadores y los resultados superaron mis expectativas. El seguimiento fue impecable.</p>
+                            <div class="testimonio-card__author">
+                                <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/11dc8b72e-5c4a-4749-93a3-c979c6802081.png" alt="Ana Martínez" class="testimonio-card__avatar">
+                                <div>
+                                    <div class="testimonio-card__name">Ana Martínez</div>
+                                    <div class="testimonio-card__role">Ortodoncia Invisible</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonios__controls">
+                    <button class="testimonios__btn" id="testPrev" aria-label="Anterior">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="testimonios__dots" id="testimoniosDots">
+                        <button class="testimonios__dot active" data-index="0" aria-label="Testimonio 1"></button>
+                        <button class="testimonios__dot" data-index="1" aria-label="Testimonio 2"></button>
+                        <button class="testimonios__dot" data-index="2" aria-label="Testimonio 3"></button>
+                    </div>
+                    <button class="testimonios__btn" id="testNext" aria-label="Siguiente">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SOBRE NOSOTROS
+         ============================================ -->
+    <section class="section" id="nosotros">
+        <div class="container">
+            <div class="about__grid">
+                <div class="about__image-wrapper reveal-left">
+                    <img src="https://image.qwenlm.ai/public_source/15f47818-e1f1-4aad-a4e5-f090b6800522/15619bcab-de72-48d3-9d28-49134cbac11b.png" alt="Equipo DentaSmile" class="about__image" loading="lazy">
+                    <div class="about__image-accent"></div>
+                    <div class="about__experience">
+                        <div class="about__experience-number">15+</div>
+                        <div class="about__experience-text">Años de experiencia</div>
+                    </div>
+                </div>
+                <div class="about__content reveal-right">
+                    <div class="section__badge"> Sobre Nosotros</div>
+                    <h2 class="about__title">Cuidamos tu sonrisa con <span>pasión y dedicación</span></h2>
+                    <p class="about__text">En DentaSmile creemos que una sonrisa saludable es la mejor carta de presentación. Nuestro equipo de especialistas combina experiencia, tecnología de vanguardia y un trato humano para ofrecerte la mejor experiencia dental.</p>
+                    <p class="about__text">Desde 2011 hemos transformado miles de sonrisas, y nuestro compromiso con la excelencia nos ha posicionado como una de las clínicas más reconocidas de la región.</p>
+                    <div class="about__values">
+                        <div class="about__value">
+                            <div class="about__value-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </div>
+                            <span class="about__value-text">Atención personalizada</span>
+                        </div>
+                        <div class="about__value">
+                            <div class="about__value-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <span class="about__value-text">Tecnología avanzada</span>
+                        </div>
+                        <div class="about__value">
+                            <div class="about__value-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <span class="about__value-text">Profesionales certificados</span>
+                        </div>
+                        <div class="about__value">
+                            <div class="about__value-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <span class="about__value-text">Garantía de calidad</span>
+                        </div>
+                    </div>
+                    <a href="#contacto" class="btn btn--primary">
+                        Conoce nuestro equipo
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACTO
+         ============================================ -->
+    <section class="section contacto" id="contacto">
+        <div class="container">
+            <div class="section__header reveal">
+                <div class="section__badge">📞 Contacto</div>
+                <h2 class="section__title">Agenda tu <span>cita hoy</span></h2>
+                <p class="section__description">Estamos aquí para ayudarte. Contáctanos y da el primer paso hacia tu sonrisa perfecta.</p>
+            </div>
+            <div class="contacto__grid">
+                <!-- Formulario -->
+                <div class="contacto__form-wrapper reveal-left">
+                    <h3 class="contacto__form-title">Envíanos un mensaje</h3>
+                    <p class="contacto__form-subtitle">Completa el formulario y te contactaremos a la brevedad.</p>
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                            <span class="error-message" id="nombreError">Por favor ingresa tu nombre</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                            <span class="error-message" id="emailError">Ingresa un correo válido</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+54 9 11 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu consulta..." required></textarea>
+                            <span class="error-message" id="mensajeError">Por favor escribe tu mensaje</span>
+                        </div>
+                        <button type="submit" class="form__submit">Enviar mensaje</button>
+                        <div class="form__success" id="formSuccess">
+                            <div class="form__success-icon">✅</div>
+                            <div class="form__success-text">¡Mensaje enviado con éxito! Te contactaremos pronto.</div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Info de contacto -->
+                <div class="contacto__info reveal-right">
+                    <div class="contacto__info-card">
+                        <div class="contacto__info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="contacto__info-title">Dirección</h4>
+                            <p class="contacto__info-text">Av. Principal 1234, Piso 5<br>Buenos Aires, Argentina</p>
+                        </div>
+                    </div>
+                    <div class="contacto__info-card">
+                        <div class="contacto__info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="contacto__info-title">Teléfono</h4>
+                            <p class="contacto__info-text">+54 9 11 1234 5678<br>+54 11 5678 1234</p>
+                        </div>
+                    </div>
+                    <div class="contacto__info-card">
+                        <div class="contacto__info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="contacto__info-title">Horario de atención</h4>
+                            <p class="contacto__info-text">Lun - Vie: 9:00 - 20:00<br>Sáb: 9:00 - 14:00</p>
+                        </div>
+                    </div>
+                    <div class="contacto__info-card">
+                        <div class="contacto__info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="contacto__info-title">Email</h4>
+                            <p class="contacto__info-text">info@dentasmile.com<br>citas@dentasmile.com</p>
+                        </div>
+                    </div>
+                    <div class="contacto__map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878897574!2d-58.38375908477032!3d-34.60373888045955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccacb4c445b2d%3A0x1b2a6e1f5e7e0a0a!2sBuenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación DentaSmile"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         REDES SOCIALES
+         ============================================ -->
+    <section class="social">
+        <div class="container">
+            <div class="social__grid reveal">
+                <a href="https://instagram.com" target="_blank" class="social__link social__link--instagram" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="social__link social__link--facebook" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://wa.me/5491112345678" target="_blank" class="social__link social__link--whatsapp" aria-label="WhatsApp">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="social__link social__link--tiktok" aria-label="TikTok">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <div class="footer__logo-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2C7.5 2 4 6 4 10c0 2 .5 4 1.5 5.5C6.5 17.5 8 20 10 20c1.5 0 2-1 2-1s.5 1 2 1c2 0 3.5-2.5 4.5-4.5C19.5 14 20 12 20 10c0-4-3.5-8-8-8z"/>
+                                <path d="M9 10c0-1.5 1.5-3 3-3s3 1.5 3 3"/>
+                            </svg>
+                        </div>
+                        Denta<span>Smile</span>
+                    </div>
+                    <p class="footer__text">Tu clínica dental de confianza. Transformamos sonrisas con pasión, tecnología y dedicación desde 2011.</p>
+                    <div class="footer__social">
+                        <a href="https://instagram.com" target="_blank" class="footer__social-link" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="footer__social-link" aria-label="Facebook">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://wa.me/5491112345678" target="_blank" class="footer__social-link" aria-label="WhatsApp">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer__heading">Enlaces rápidos</h4>
+                    <div class="footer__links">
+                        <a href="#inicio">Inicio</a>
+                        <a href="#tratamientos">Tratamientos</a>
+                        <a href="#resultados">Resultados</a>
+                        <a href="#testimonios">Testimonios</a>
+                        <a href="#nosotros">Sobre Nosotros</a>
+                        <a href="#contacto">Contacto</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer__heading">Tratamientos</h4>
+                    <div class="footer__links">
+                        <a href="#tratamientos">Blanqueamiento</a>
+                        <a href="#tratamientos">Ortodoncia</a>
+                        <a href="#tratamientos">Implantes</a>
+                        <a href="#tratamientos">Limpieza</a>
+                        <a href="#tratamientos">Carillas</a>
+                        <a href="#tratamientos">Endodoncia</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer__heading">Legal</h4>
+                    <div class="footer__links">
+                        <a href="#">Política de privacidad</a>
+                        <a href="#">Términos de servicio</a>
+                        <a href="#">Aviso legal</a>
+                        <a href="#">Política de cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 DentaSmile Clínica Dental. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         WHATSAPP FLOTANTE
+         ============================================ -->
+    <a href="https://wa.me/5491112345678" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-float__tooltip">¡Chatea con nosotros!</span>
+    </a>
+
+    <!-- ============================================
+         BACK TO TOP
+         ============================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        /* ============================================
+           VARIABLES GLOBALES
+           ============================================ */
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const navLinks = document.querySelectorAll('.navbar__links a, .mobile-menu a');
+        const backToTopBtn = document.getElementById('backToTop');
+        const pageLoader = document.getElementById('pageLoader');
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        let currentLightboxIndex = 0;
+        const lightboxImages = [];
+
+        // Testimonios slider
+        const testimoniosTrack = document.getElementById('testimoniosTrack');
+        const testPrev = document.getElementById('testPrev');
+        const testNext = document.getElementById('testNext');
+        const testimoniosDots = document.querySelectorAll('.testimonios__dot');
+        let currentTestimonio = 0;
+        let testimonioInterval;
+        const totalTestimonios = document.querySelectorAll('.testimonio-card').length;
+
+        /* ============================================
+           LOADER - Ocultar al cargar
+           ============================================ */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                pageLoader.classList.add('hidden');
+            }, 800);
+        });
+
+        /* ============================================
+           NAVBAR - Scroll effect
+           ============================================ */
+        function handleNavbarScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleNavbarScroll);
+
+        /* ============================================
+           NAVBAR - Active link on scroll
+           ============================================ */
+        function updateActiveLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 120;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+
+        /* ============================================
+           HAMBURGER MENU
+           ============================================ */
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+        mobileOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Cerrar menú al hacer click en un link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        /* ============================================
+           SCROLL REVEAL ANIMATIONS
+           ============================================ */
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            const windowHeight = window.innerHeight;
+
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 120;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        /* ============================================
+           BACK TO TOP BUTTON
+           ============================================ */
+        function handleBackToTop() {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', handleBackToTop);
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ============================================
+           LIGHTBOX - Resultados
+           ============================================ */
+        // Recopilar imágenes de resultados
+        document.querySelectorAll('.resultado-card').forEach((card, idx) => {
+            const src = card.getAttribute('data-src');
+            if (src) lightboxImages.push(src);
+
+            card.addEventListener('click', () => {
+                currentLightboxIndex = idx;
+                openLightbox(src);
+            });
+        });
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateLightbox(direction) {
+            currentLightboxIndex += direction;
+            if (currentLightboxIndex < 0) currentLightboxIndex = lightboxImages.length - 1;
+            if (currentLightboxIndex >= lightboxImages.length) currentLightboxIndex = 0;
+            lightboxImg.src = lightboxImages[currentLightboxIndex];
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+        lightboxNext.addEventListener('click', () => navigateLightbox(1));
+
+        // Cerrar lightbox con Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+
+        /* ============================================
+           TESTIMONIOS SLIDER
+           ============================================ */
+        function updateTestimonioSlider() {
+            testimoniosTrack.style.transform = `translateX(-${currentTestimonio * 100}%)`;
+            testimoniosDots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentTestimonio);
+            });
+        }
+
+        function nextTestimonio() {
+            currentTestimonio = (currentTestimonio + 1) % totalTestimonios;
+            updateTestimonioSlider();
+        }
+
+        function prevTestimonio() {
+            currentTestimonio = (currentTestimonio - 1 + totalTestimonios) % totalTestimonios;
+            updateTestimonioSlider();
+        }
+
+        testNext.addEventListener('click', () => {
+            nextTestimonio();
+            resetTestimonioInterval();
+        });
+
+        testPrev.addEventListener('click', () => {
+            prevTestimonio();
+            resetTestimonioInterval();
+        });
+
+        testimoniosDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentTestimonio = parseInt(dot.getAttribute('data-index'));
+                updateTestimonioSlider();
+                resetTestimonioInterval();
+            });
+        });
+
+        // Auto-play
+        function startTestimonioInterval() {
+            testimonioInterval = setInterval(nextTestimonio, 5000);
+        }
+
+        function resetTestimonioInterval() {
+            clearInterval(testimonioInterval);
+            startTestimonioInterval();
+        }
+
+        startTestimonioInterval();
+
+        /* ============================================
+           CONTACT FORM VALIDATION
+           ============================================ */
+        const contactForm = document.getElementById('contactForm');
+        const nombreInput = document.getElementById('nombre');
+        const emailInput = document.getElementById('email');
+        const mensajeInput = document.getElementById('mensaje');
+        const nombreError = document.getElementById('nombreError');
+        const emailError = document.getElementById('emailError');
+        const mensajeError = document.getElementById('mensajeError');
+        const formSuccess = document.getElementById('formSuccess');
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(input, errorElement) {
+            input.classList.add('error');
+            errorElement.classList.add('visible');
+        }
+
+        function clearError(input, errorElement) {
+            input.classList.remove('error');
+            errorElement.classList.remove('visible');
+        }
+
+        // Limpiar errores al escribir
+        nombreInput.addEventListener('input', () => clearError(nombreInput, nombreError));
+        emailInput.addEventListener('input', () => clearError(emailInput, emailError));
+        mensajeInput.addEventListener('input', () => clearError(mensajeInput, mensajeError));
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            // Validar nombre
+            if (nombreInput.value.trim() === '') {
+                showError(nombreInput, nombreError);
+                isValid = false;
+            } else {
+                clearError(nombreInput, nombreError);
+            }
+
+            // Validar email
+            if (emailInput.value.trim() === '' || !validateEmail(emailInput.value.trim())) {
+                showError(emailInput, emailError);
+                isValid = false;
+            } else {
+                clearError(emailInput, emailError);
+            }
+
+            // Validar mensaje
+            if (mensajeInput.value.trim() === '') {
+                showError(mensajeInput, mensajeError);
+                isValid = false;
+            } else {
+                clearError(mensajeInput, mensajeError);
+            }
+
+            if (isValid) {
+                // Simular envío exitoso
+                const submitBtn = contactForm.querySelector('.form__submit');
+                submitBtn.textContent = 'Enviando...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    contactForm.reset();
+                    submitBtn.textContent = 'Enviar mensaje';
+                    submitBtn.disabled = false;
+                    formSuccess.classList.add('visible');
+
+                    // Ocultar mensaje de éxito después de 5 segundos
+                    setTimeout(() => {
+                        formSuccess.classList.remove('visible');
+                    }, 5000);
+                }, 1500);
+            }
+        });
+
+        /* ============================================
+           COUNTER ANIMATION (Hero stats)
+           ============================================ */
+        function animateCounters() {
+            const counters = document.querySelectorAll('.hero__stat-number');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const number = parseInt(text);
+                const suffix = text.replace(/[0-9]/g, '');
+                let current = 0;
+                const increment = number / 60;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= number) {
+                        counter.textContent = text;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + suffix;
+                    }
+                }, 30);
+            });
+        }
+
+        // Ejecutar animación de contadores cuando el hero sea visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(animateCounters, 1000);
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero__stats');
+        if (heroStats) heroObserver.observe(heroStats);
+
+        /* ============================================
+           SMOOTH SCROLL para todos los links
+           ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        /* ============================================
+           PARALLAX SUTIL en Hero
+           ============================================ */
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroBg = document.querySelector('.hero__bg');
+            if (heroBg && scrolled < window.innerHeight) {
+                heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        /* ============================================
+           TOUCH SUPPORT para testimonios slider
+           ============================================ */
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const sliderEl = document.querySelector('.testimonios__slider');
+        if (sliderEl) {
+            sliderEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            sliderEl.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        nextTestimonio();
+                    } else {
+                        prevTestimonio();
+                    }
+                    resetTestimonioInterval();
+                }
+            }, { passive: true });
+        }
+
+        /* ============================================
+           LAZY LOADING para imágenes
+           ============================================ */
+        if ('IntersectionObserver' in window) {
+            const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+            const imgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                        }
+                        imgObserver.unobserve(img);
+                    }
+                });
+            });
+            lazyImages.forEach(img => imgObserver.observe(img));
+        }
+    </script>
+</body>
+</html>
+
